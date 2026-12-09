@@ -3,7 +3,7 @@
 
 @section('content')
     <div class="row g-4">
-        @foreach ([
+@foreach ([
             ['Kategori', $totalCategories, 'bx-category', 'primary'],
             ['Objek Wisata', $totalDestinations, 'bx-map-alt', 'success'],
             ['Event Seni Budaya', $totalEvents, 'bx-calendar-event', 'info'],
