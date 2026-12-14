@@ -10,15 +10,24 @@ use Illuminate\Http\Request;
 
 class PublicController extends Controller
 {
-    public function home()
+        public function home()
     {
+        // Event: mendatang lebih dulu, lalu yang sudah selesai (maks. 8 kartu)
+        $upcoming = CulturalEvent::with('category')
+            ->whereDate('event_date', '>=', today())
+            ->orderBy('event_date')
+            ->take(8)
+            ->get();
+
+        $past = CulturalEvent::with('category')
+            ->whereDate('event_date', '<', today())
+            ->orderByDesc('event_date')
+            ->take(4)
+            ->get();
+
         return view('public.home', [
-            'destinations' => Destination::with('category')->latest()->take(3)->get(),
-            'events' => CulturalEvent::with('category')
-                ->whereDate('event_date', '>=', today())
-                ->orderBy('event_date')
-                ->take(3)
-                ->get(),
+            'destinations' => Destination::with('category')->latest()->take(8)->get(),
+            'events' => $upcoming->concat($past)->take(8)->values(),
             'tenantCount' => EventTenant::where('status', 'approved')->count(),
         ]);
     }

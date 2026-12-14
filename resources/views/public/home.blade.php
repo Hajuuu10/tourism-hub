@@ -7,38 +7,33 @@
             <h2 class="text-white mb-2">Jelajahi Wisata, Seni Budaya &amp; UMKM Daerah</h2>
             <p class="mb-4">Susun itinerary multi-hari dan pesan E-Ticket QR langsung dari satu portal Dinas Pariwisata.</p>
             <form action="{{ route('destinations.index') }}" class="d-flex gap-2" style="max-width: 520px">
-                <input type="text" name="q" class="form-control" placeholder="Cari objek wisata atau lokasi...">
+                <x-form.input name="q" placeholder="Cari objek wisata atau lokasi..." wrapper-class="flex-grow-1 mb-0" />
                 <button class="btn btn-light"><i class="bx bx-search"></i></button>
             </form>
         </div>
     </div>
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">Objek Wisata Terbaru</h4>
-        <a href="{{ route('destinations.index') }}">Lihat semua</a>
-    </div>
-    <div class="row g-4 mb-5">
-        @forelse ($destinations as $destination)
-            <div class="col-md-6 col-lg-4">
-                @include('public.partials.destination-card', ['destination' => $destination])
-            </div>
-        @empty
-            <div class="col-12 text-muted">Belum ada objek wisata.</div>
-        @endforelse
+    {{-- ===== Objek Wisata ===== --}}
+    <x-section-heading title="Objek Wisata" link-text="Lihat semua objek wisata" :href="route('destinations.index')" />
+    <div class="mb-5">
+        @if ($destinations->isNotEmpty())
+            <x-carousel :items="$destinations" type="destination" :per-view="3" :interval="5000"
+                        label="Objek wisata" />
+        @else
+            <div class="row"><x-empty-state message="Belum ada objek wisata." /></div>
+        @endif
     </div>
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">Event Mendatang</h4>
-        <a href="{{ route('events.index') }}">Lihat semua</a>
-    </div>
-    <div class="row g-4 mb-5">
-        @forelse ($events as $event)
-            <div class="col-md-6 col-lg-4">
-                @include('public.partials.event-card', ['event' => $event])
-            </div>
-        @empty
-            <div class="col-12 text-muted">Belum ada event mendatang.</div>
-        @endforelse
+    {{-- ===== Event Seni Budaya ===== --}}
+    <x-section-heading title="Event Seni Budaya" link-text="Lihat semua event" :href="route('events.index')" />
+    <p class="text-muted small mb-2">Event mendatang tampil lebih dulu, diikuti event yang sudah selesai.</p>
+    <div class="mb-5">
+        @if ($events->isNotEmpty())
+            <x-carousel :items="$events" type="event" :per-view="3" :interval="4000"
+                        label="Event seni budaya" />
+        @else
+            <div class="row"><x-empty-state message="Belum ada event." /></div>
+        @endif
     </div>
 
     <div class="card">

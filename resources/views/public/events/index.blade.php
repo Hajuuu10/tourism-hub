@@ -7,15 +7,11 @@
     <form method="GET" class="card card-body mb-4">
         <div class="row g-2">
             <div class="col-md-6">
-                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari judul atau lokasi...">
+                <x-form.input name="q" :value="request('q')" placeholder="Cari judul atau lokasi..." wrapper-class="mb-0" />
             </div>
             <div class="col-md-4">
-                <select name="category" class="form-select">
-                    <option value="">Semua Kategori</option>
-                    @foreach ($categories as $category)
-                        <option value="{{ $category->id }}" @selected(request('category') == $category->id)>{{ $category->name }}</option>
-                    @endforeach
-                </select>
+                <x-form.select name="category" :options="$categories->pluck('name', 'id')"
+                    :selected="request('category')" placeholder="Semua Kategori" wrapper-class="mb-0" />
             </div>
             <div class="col-md-2 d-flex gap-2">
                 <button class="btn btn-primary flex-fill">Cari</button>
@@ -27,10 +23,10 @@
     <div class="row g-4">
         @forelse ($events as $event)
             <div class="col-md-6 col-lg-4">
-                @include('public.partials.event-card', ['event' => $event])
+                <x-event-card :event="$event" />
             </div>
         @empty
-            <div class="col-12 text-center text-muted py-5">Tidak ada event yang cocok.</div>
+            <x-empty-state message="Tidak ada event yang cocok." />
         @endforelse
     </div>
 

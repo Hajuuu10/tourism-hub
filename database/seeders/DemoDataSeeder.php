@@ -68,6 +68,38 @@ class DemoDataSeeder extends Seeder
             'tenant_quota' => 4,
             'description' => 'Pentas alat musik tradisional bersama maestro daerah.',
         ]);
+                CulturalEvent::create([
+            'category_id' => $cat('Festival'),
+            'title' => 'Pasar Seni Rakyat',
+            'venue' => 'Alun-Alun Kota',
+            'event_date' => now()->addDays(60)->toDateString(),
+            'ticket_price' => 30000,
+            'ticket_quota' => 150,
+            'tenant_quota' => 8,
+            'description' => 'Pasar seni dengan pameran kriya dan pertunjukan jalanan.',
+        ]);
+
+        CulturalEvent::create([
+            'category_id' => $cat('Festival'),
+            'title' => 'Festival Budaya Tahun Lalu',
+            'venue' => 'Lapangan Merdeka',
+            'event_date' => now()->subDays(20)->toDateString(),
+            'ticket_price' => 40000,
+            'ticket_quota' => 0,
+            'tenant_quota' => 6,
+            'description' => 'Festival budaya yang telah selesai diselenggarakan.',
+        ]);
+
+        CulturalEvent::create([
+            'category_id' => $cat('Tari Tradisional'),
+            'title' => 'Lomba Tari Pelajar',
+            'venue' => 'Gedung Kesenian Daerah',
+            'event_date' => now()->subDays(60)->toDateString(),
+            'ticket_price' => 20000,
+            'ticket_quota' => 0,
+            'tenant_quota' => 3,
+            'description' => 'Lomba tari antar pelajar yang telah selesai.',
+        ]);
 
         // ---- Tenant UMKM ----
         $merchants = [];

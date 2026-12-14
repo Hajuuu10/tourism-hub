@@ -13,7 +13,7 @@
                     <i class="bx bx-calendar-event" style="font-size:5rem"></i>
                 </div>
                 <div class="card-body">
-                    <span class="badge bg-label-primary mb-2">{{ $event->category->name }}</span>
+                    <x-badge class="mb-2">{{ $event->category->name }}</x-badge>
                     <h3>{{ $event->title }}</h3>
                     <p class="text-muted mb-1"><i class="bx bx-calendar"></i> {{ $event->event_date->format('d M Y') }}</p>
                     <p class="text-muted"><i class="bx bx-map-pin"></i> {{ $event->venue }}</p>
@@ -51,9 +51,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="text-muted small">Harga tiket</div>
-                    <h3 class="text-primary mb-1">
-                        {{ $event->ticket_price > 0 ? 'Rp '.number_format($event->ticket_price, 0, ',', '.') : 'Gratis' }}
-                    </h3>
+                    <h3 class="mb-1"><x-price :amount="$event->ticket_price" class="text-primary" /></h3>
                     <p class="small text-muted">Sisa kuota: <strong>{{ $event->ticket_quota }}</strong> kursi</p>
 
                     @if ($event->ticket_quota <= 0)

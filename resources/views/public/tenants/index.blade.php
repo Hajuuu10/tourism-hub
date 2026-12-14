@@ -11,12 +11,8 @@
     <form method="GET" class="card card-body mb-4">
         <div class="row g-2">
             <div class="col-md-8">
-                <select name="category" class="form-select">
-                    <option value="">Semua Kategori Usaha</option>
-                    @foreach ($labels as $value => $label)
-                        <option value="{{ $value }}" @selected(request('category') === $value)>{{ $label }}</option>
-                    @endforeach
-                </select>
+                <x-form.select name="category" :options="$labels" :selected="request('category')"
+                    placeholder="Semua Kategori Usaha" wrapper-class="mb-0" />
             </div>
             <div class="col-md-4 d-flex gap-2">
                 <button class="btn btn-primary flex-fill">Filter</button>
@@ -37,8 +33,8 @@
                         <div class="card h-100">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between mb-2">
-                                    <span class="badge bg-label-primary">{{ $labels[$tenant->umkmMerchant->category] ?? $tenant->umkmMerchant->category }}</span>
-                                    <span class="badge bg-label-success">Booth {{ $tenant->booth_no }}</span>
+                                    <x-badge>{{ $labels[$tenant->umkmMerchant->category] ?? $tenant->umkmMerchant->category }}</x-badge>
+                                    <x-badge color="success">Booth {{ $tenant->booth_no }}</x-badge>
                                 </div>
                                 <h6 class="mb-1">{{ $tenant->umkmMerchant->name }}</h6>
                                 <p class="small text-muted mb-1">{{ $tenant->umkmMerchant->product_type }}</p>
@@ -50,6 +46,6 @@
             </div>
         </div>
     @empty
-        <div class="text-center text-muted py-5">Belum ada tenant yang disetujui.</div>
+        <div class="row"><x-empty-state message="Belum ada tenant yang disetujui." /></div>
     @endforelse
 @endsection

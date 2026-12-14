@@ -14,8 +14,8 @@
                 </div>
                 <div class="card-body">
                     <div class="mb-2">
-                        <span class="badge bg-label-primary">{{ $destination->category->name }}</span>
-                        <span class="badge bg-label-secondary">{{ $destination->type === 'seni' ? 'Kesenian' : 'Wisata Tempat' }}</span>
+                        <x-badge>{{ $destination->category->name }}</x-badge>
+                        <x-badge color="secondary">{{ $destination->type === 'seni' ? 'Kesenian' : 'Wisata Tempat' }}</x-badge>
                     </div>
                     <h3>{{ $destination->name }}</h3>
                     <p class="text-muted"><i class="bx bx-map-pin"></i> {{ $destination->location }}</p>
@@ -28,9 +28,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="text-muted small">Harga tiket</div>
-                    <h3 class="text-primary mb-3">
-                        {{ $destination->ticket_price > 0 ? 'Rp '.number_format($destination->ticket_price, 0, ',', '.') : 'Gratis' }}
-                    </h3>
+                    <h3 class="mb-3"><x-price :amount="$destination->ticket_price" class="text-primary" /></h3>
                     @include('public.partials.buy-button')
                 </div>
             </div>
