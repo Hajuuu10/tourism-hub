@@ -20,5 +20,6 @@ class DatabaseSeeder extends Seeder
         foreach (['Wisata Alam', 'Wisata Sejarah', 'Tari Tradisional', 'Festival'] as $name) {
             Category::create(['name' => $name]);
         }
+        $this->call(DemoDataSeeder::class);
     }
 }

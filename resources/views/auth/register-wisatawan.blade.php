@@ -7,29 +7,13 @@
 
     <form method="POST" action="{{ route('register') }}">
         @csrf
-        @foreach ([
-            ['name', 'Nama Lengkap', 'text'],
-            ['email', 'Email', 'email'],
-            ['phone', 'No. HP', 'text'],
-            ['origin_city', 'Asal Kota', 'text'],
-        ] as [$field, $label, $type])
-            <div class="mb-3">
-                <label class="form-label">{{ $label }}</label>
-                <input type="{{ $type }}" name="{{ $field }}" value="{{ old($field) }}"
-                       class="form-control @error($field) is-invalid @enderror" required>
-                @error($field) <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
-        @endforeach
-        <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" name="password"
-                   class="form-control @error('password') is-invalid @enderror" required>
-            @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Konfirmasi Password</label>
-            <input type="password" name="password_confirmation" class="form-control" required>
-        </div>
+        <x-form.input name="name" label="Nama Lengkap" required autofocus />
+        <x-form.input name="email" label="Email" type="email" required />
+        <x-form.input name="phone" label="No. HP" type="tel" required help="Dipakai untuk notifikasi E-Ticket." />
+        <x-form.input name="origin_city" label="Asal Kota" required />
+        <x-form.input name="password" label="Password" type="password" required help="Minimal 8 karakter." />
+        <x-form.input name="password_confirmation" label="Konfirmasi Password" type="password" required />
+
         <button class="btn btn-primary w-100">Daftar</button>
     </form>
 

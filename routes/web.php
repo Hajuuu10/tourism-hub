@@ -1,11 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\DashboardController;
 
-// ---------- Publik ----------
-Route::get('/', fn () => view('home'))->name('home');
+// ---------- Publik (beranda, wisata, event, tenant) ----------
+require __DIR__.'/public.php';
 
 // ---------- Auth (hanya untuk yang belum login) ----------
 Route::middleware('guest')->group(function () {
@@ -40,5 +40,7 @@ Route::middleware(['auth', 'role:umkm'])->prefix('umkm')->name('umkm.')->group(f
     // Tahap 4: profil, pengajuan booth
 });
 
+// ---------- Wisatawan ----------
 Route::middleware(['auth', 'role:wisatawan'])->group(function () {
+    // Batch 2 dst.: keranjang, itinerary, booking
 });
