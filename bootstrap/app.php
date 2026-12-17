@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,7 +13,23 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'role' => \App\Http\Middleware\RoleMiddleware::class,
+        ]);
+
+        // Pengunjung belum login diarahkan ke portal login yang sesuai
+        $middleware->redirectGuestsTo(function (Request $request) {
+            return match (true) {
+                $request->is('admin/*') => route('admin.login'),
+                $request->is('umkm/*') => route('umkm.login'),
+                default => route('login'),
+            };
+        });
+
+        // User yang sudah login diarahkan ke halaman sesuai role
+        $middleware->redirectUsersTo(function () {
+            return route(AuthController::homeRoute(auth()->user()?->role));
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
