@@ -31,4 +31,20 @@
             Belum punya akun? <a href="{{ route($config['register']) }}">Daftar</a>
         </p>
     @endif
+
+    @php
+        $portals = ['login' => 'Wisatawan', 'umkm.login' => 'UMKM', 'admin.login' => 'Admin Dinas'];
+    @endphp
+    <hr class="my-4">
+    <div class="text-center small">
+        <span class="text-muted">Masuk sebagai:</span>
+        @foreach ($portals as $name => $label)
+            @if (request()->routeIs($name))
+                <strong>{{ $label }}</strong>
+            @else
+                <a href="{{ route($name) }}">{{ $label }}</a>
+            @endif
+            @if (! $loop->last) &middot; @endif
+        @endforeach
+    </div>
 @endsection
