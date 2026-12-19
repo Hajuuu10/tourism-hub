@@ -12,4 +12,9 @@ class Destination extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function rentalItems()
+    {
+        return $this->hasMany(RentalItem::class);
+    }
 }

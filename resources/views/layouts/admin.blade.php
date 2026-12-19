@@ -70,7 +70,21 @@
                     </a>
                 </li>
 
+                <li class="menu-item {{ request()->routeIs('admin.rentals.*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.rentals.index') }}" class="menu-link">
+                        <i class="menu-icon tf-icons bx bx-cycling"></i>
+                        <div class="text-truncate">Sewa Alat & Kendaraan</div>
+                    </a>
+                </li>
+
                 <li class="menu-header small text-uppercase"><span class="menu-header-text">Transaksi</span></li>
+
+                <li class="menu-item {{ request()->routeIs('admin.rental-orders.*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.rental-orders.index') }}" class="menu-link">
+                        <i class="menu-icon tf-icons bx bx-receipt"></i>
+                        <div class="text-truncate">Pesanan Sewa</div>
+                    </a>
+                </li>
 
                 <li class="menu-item">
                     <a href="javascript:void(0);" class="menu-link">
