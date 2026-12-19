@@ -45,6 +45,8 @@
                     </table>
                 </div>
             </div>
+
+            @include('public.partials.rentals-section', ['items' => $event->rentalItems])
         </div>
 
         <div class="col-lg-4">

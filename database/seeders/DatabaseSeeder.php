@@ -21,5 +21,6 @@ class DatabaseSeeder extends Seeder
             Category::create(['name' => $name]);
         }
         $this->call(DemoDataSeeder::class);
+        $this->call(RentalDemoSeeder::class);
     }
 }

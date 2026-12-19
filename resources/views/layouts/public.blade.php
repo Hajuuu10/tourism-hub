@@ -74,6 +74,9 @@
                 <li class="nav-item">
                     <a class="nav-link nav-link-anim {{ request()->routeIs('tenants.*') ? 'active' : '' }}" href="{{ route('tenants.index') }}">Tenant UMKM</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-anim {{ request()->routeIs('rentals.*') ? 'active' : '' }}" href="{{ route('rentals.index') }}">Sewa</a>
+                </li>
                 <span class="nav-indicator" id="navIndicator"></span>
             </ul>
 
@@ -95,6 +98,13 @@
                                 <li>
                                     <a class="dropdown-item" href="{{ route(\App\Http\Controllers\AuthController::homeRoute(auth()->user()->role)) }}">
                                         <i class="bx bx-home me-2"></i> Dashboard
+                                    </a>
+                                </li>
+                            @endif
+                            @if (auth()->user()->role === 'wisatawan')
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('rentals.mine') }}">
+                                        <i class="bx bx-cycling me-2"></i> Sewa Saya
                                     </a>
                                 </li>
                             @endif

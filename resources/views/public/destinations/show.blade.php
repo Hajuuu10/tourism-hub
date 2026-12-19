@@ -22,6 +22,8 @@
                     <p>{{ $destination->description }}</p>
                 </div>
             </div>
+
+            @include('public.partials.rentals-section', ['items' => $destination->rentalItems])
         </div>
 
         <div class="col-lg-4">

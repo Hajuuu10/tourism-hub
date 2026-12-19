@@ -9,6 +9,8 @@
             ['Event Seni Budaya', $totalEvents, 'bx-calendar-event', 'info'],
             ['Tenant Menunggu Approval', $pendingTenants, 'bx-hourglass', 'warning'],
             ['Total Booking', $totalBookings, 'bx-receipt', 'secondary'],
+            ['Barang Sewa', $totalRentalItems, 'bx-cycling', 'primary'],
+            ['Pesanan Sewa Aktif', $activeRentalOrders, 'bx-time-five', 'warning'],
         ] as [$label, $value, $icon, $color])
             <div class="col-sm-6 col-xl-4">
                 <div class="card h-100">

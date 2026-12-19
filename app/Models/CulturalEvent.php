@@ -21,4 +21,9 @@ class CulturalEvent extends Model
     {
         return $this->hasMany(EventTenant::class);
     }
+
+    public function rentalItems()
+    {
+        return $this->hasMany(RentalItem::class);
+    }
 }

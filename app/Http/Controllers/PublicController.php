@@ -52,7 +52,10 @@ class PublicController extends Controller
 
     public function destinationShow(Destination $destination)
     {
-        $destination->load('category');
+        $destination->load([
+            'category',
+            'rentalItems' => fn ($query) => $query->where('is_active', true),
+        ]);
 
         return view('public.destinations.show', compact('destination'));
     }
@@ -79,6 +82,7 @@ class PublicController extends Controller
         $event->load([
             'category',
             'eventTenants' => fn ($query) => $query->where('status', 'approved')->with('umkmMerchant'),
+            'rentalItems' => fn ($query) => $query->where('is_active', true),
         ]);
 
         return view('public.events.show', compact('event'));
