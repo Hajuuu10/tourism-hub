@@ -13,11 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+
+        // Pendaftaran middleware
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'tenant.approved' => \App\Http\Middleware\TenantApprovalMiddleware::class,
         ]);
 
-        // Pengunjung belum login diarahkan ke portal login yang sesuai
+        // Pengunjung belum login diarahkan ke portal login
         $middleware->redirectGuestsTo(function (Request $request) {
             return match (true) {
                 $request->is('admin/*') => route('admin.login'),
@@ -26,11 +29,15 @@ return Application::configure(basePath: dirname(__DIR__))
             };
         });
 
-        // User yang sudah login diarahkan ke halaman sesuai role
-        $middleware->redirectUsersTo(function () {
-            return route(AuthController::homeRoute(auth()->user()?->role));
+        // User yang sudah login diarahkan sesuai role
+        $middleware->redirectUsersTo(function (Request $request) {
+            return route(
+                AuthController::homeRoute($request->user()?->role)
+            );
         });
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
-    })->create();
+    })
+    ->create();
