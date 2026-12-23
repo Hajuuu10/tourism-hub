@@ -52,24 +52,23 @@
                 <li class="menu-header small text-uppercase"><span class="menu-header-text">Master Data</span></li>
 
                 <li class="menu-item {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
-                    <a href="{{ Route::has('admin.categories.index') ? route('admin.categories.index') : 'javascript:void(0);' }}" class="menu-link">
+                    <a href="{{ route('admin.categories.index') }}" class="menu-link">
                         <i class="menu-icon tf-icons bx bx-category"></i>
                         <div class="text-truncate">Kategori</div>
                     </a>
                 </li>
                 <li class="menu-item {{ request()->routeIs('admin.destinations.*') ? 'active' : '' }}">
-                    <a href="{{ Route::has('admin.destinations.index') ? route('admin.destinations.index') : 'javascript:void(0);' }}" class="menu-link">
+                    <a href="{{ route('admin.destinations.index') }}" class="menu-link">
                         <i class="menu-icon tf-icons bx bx-map-alt"></i>
                         <div class="text-truncate">Objek Wisata</div>
                     </a>
                 </li>
                 <li class="menu-item {{ request()->routeIs('admin.events.*') ? 'active' : '' }}">
-                    <a href="{{ Route::has('admin.events.index') ? route('admin.events.index') : 'javascript:void(0);' }}" class="menu-link">
+                    <a href="{{ route('admin.events.index') }}" class="menu-link">
                         <i class="menu-icon tf-icons bx bx-calendar-event"></i>
                         <div class="text-truncate">Event Seni Budaya</div>
                     </a>
                 </li>
-
                 <li class="menu-item {{ request()->routeIs('admin.rentals.*') ? 'active' : '' }}">
                     <a href="{{ route('admin.rentals.index') }}" class="menu-link">
                         <i class="menu-icon tf-icons bx bx-cycling"></i>
@@ -85,21 +84,20 @@
                         <div class="text-truncate">Pesanan Sewa</div>
                     </a>
                 </li>
-
-                <li class="menu-item">
-                    <a href="javascript:void(0);" class="menu-link">
+                <li class="menu-item {{ request()->routeIs('admin.tenants.*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.tenants.index') }}" class="menu-link">
                         <i class="menu-icon tf-icons bx bx-store"></i>
-                        <div class="text-truncate">Approval Tenant</div>
+                        <div class="text-truncate">Kurasi Tenant UMKM</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="javascript:void(0);" class="menu-link">
+                <li class="menu-item {{ request()->routeIs('admin.tickets.*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.tickets.index') }}" class="menu-link">
                         <i class="menu-icon tf-icons bx bx-qr-scan"></i>
                         <div class="text-truncate">Validasi E-Ticket</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="javascript:void(0);" class="menu-link">
+                <li class="menu-item {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.reports.index') }}" class="menu-link">
                         <i class="menu-icon tf-icons bx bx-bar-chart-alt"></i>
                         <div class="text-truncate">Laporan</div>
                     </a>
@@ -126,7 +124,7 @@
                         <li class="nav-item navbar-dropdown dropdown-user dropdown">
                             <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
                                 <div class="avatar avatar-online">
-                                    <img src="{{ asset('assets/img/avatars/1.png') }}" alt class="w-px-40 h-auto rounded-circle" />
+                                    <img src="{{ asset('assets/img/avatars/1.png') }}" alt="{{ auth()->user()?->name ?? 'Admin' }}" class="w-px-40 h-auto rounded-circle" />
                                 </div>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
@@ -135,12 +133,12 @@
                                         <div class="d-flex">
                                             <div class="flex-shrink-0 me-3">
                                                 <div class="avatar avatar-online">
-                                                    <img src="{{ asset('assets/img/avatars/1.png') }}" alt class="w-px-40 h-auto rounded-circle" />
+                                                    <img src="{{ asset('assets/img/avatars/1.png') }}" alt="{{ auth()->user()?->name ?? 'Admin' }}" class="w-px-40 h-auto rounded-circle" />
                                                 </div>
                                             </div>
                                             <div class="flex-grow-1">
-                                                <h6 class="mb-0">{{ auth()->user()->name }}</h6>
-                                                <small class="text-body-secondary text-capitalize">{{ auth()->user()->role }}</small>
+                                                <h6 class="mb-0">{{ auth()->user()?->name ?? 'Admin' }}</h6>
+                                                <small class="text-body-secondary text-capitalize">{{ auth()->user()?->role ?? 'admin' }}</small>
                                             </div>
                                         </div>
                                     </div>
@@ -163,16 +161,10 @@
             <div class="content-wrapper">
                 <div class="container-xxl flex-grow-1 container-p-y">
                     @if (session('success'))
-                        <div class="alert alert-success alert-dismissible" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
+                        <x-alert type="success">{{ session('success') }}</x-alert>
                     @endif
                     @if (session('error'))
-                        <div class="alert alert-danger alert-dismissible" role="alert">
-                            {{ session('error') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
+                        <x-alert type="danger">{{ session('error') }}</x-alert>
                     @endif
 
                     @yield('content')
