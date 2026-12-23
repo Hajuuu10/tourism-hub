@@ -95,6 +95,17 @@
                                             <i class="bx bx-x"></i>
                                         </button>
                                     </form>
+                                @else
+                                    <form method="POST"
+                                          action="{{ route('admin.tenants.destroy', $tenant) }}"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Yakin ingin menghapus pengajuan tenant yang ditolak ini? Data booth event terkait juga akan terhapus.')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
+                                            <i class="bx bx-trash"></i>
+                                        </button>
+                                    </form>
                                 @endif
                             </td>
                         </tr>

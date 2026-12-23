@@ -61,4 +61,19 @@ class TenantController extends Controller
             ->route('admin.tenants.index')
             ->with('success', 'Pengajuan tenant berhasil ditolak.');
     }
+
+    public function destroy(UmkmMerchant $tenant)
+    {
+        if ($tenant->status !== 'rejected') {
+            return redirect()
+                ->route('admin.tenants.index')
+                ->with('error', 'Hanya pengajuan tenant yang sudah ditolak yang dapat dihapus.');
+        }
+
+        $tenant->delete();
+
+        return redirect()
+            ->route('admin.tenants.index')
+            ->with('success', 'Pengajuan tenant berhasil dihapus dari daftar.');
+    }
 }

@@ -132,6 +132,9 @@ Route::middleware(['auth', 'role:admin'])
         Route::patch('/tenants/{tenant}/reject', [TenantController::class, 'reject'])
             ->name('tenants.reject');
 
+        Route::delete('/tenants/{tenant}', [TenantController::class, 'destroy'])
+            ->name('tenants.destroy');
+
 
         // Validasi E-Ticket
         Route::get('/tickets', [TicketValidationController::class, 'index'])
